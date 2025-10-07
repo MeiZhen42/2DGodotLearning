@@ -2,6 +2,8 @@ extends AnimatedSprite2D
 
 var VELOCITY = 500
 var worldBorders = Rect2(20, 20, 1132, 628)
+var held_item: Collectable = null 
+var carry_item: bool =false
 
 func _physics_process(delta) -> void: #void = this function doesn't send any data back to called-object
 	#delta = how much time has passed since physics_process has run
@@ -38,7 +40,17 @@ func _physics_process(delta) -> void: #void = this function doesn't send any dat
 	
 	if position.y > worldBorders.end.y:
 		position.y = 628
+	
+	if Input.is_action_just_pressed("ui_select") and held_item != null:
+		carry_item = not carry_item
+		
+	if carry_item and held_item != null:
+		held_item.global_position = global_position
+		held_item.global_position.x -= 20
 
 func damage_taken(damage_amount):
 	#print(damage_amount, " damage taken")
 	print("%s%d" %["Damage taken: ", damage_amount])
+	
+func touch_grass(item: Collectable):
+	held_item = item

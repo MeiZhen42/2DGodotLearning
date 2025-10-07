@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://ckavqb25bdaul"]
+
+[ext_resource type="PackedScene" uid="uid://oea2uyph2jxn" path="res://character.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://d2eq6fjf1i6us" path="res://world.gd" id="1_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://2oqfqxx5b61g" path="res://enemy.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://cxqr12oh286w2" path="res://collectable.tscn" id="4_aqk2v"]
+
+[node name="world" type="Node2D"]
+script = ExtResource("1_tlwt5")
+
+[node name="character" parent="." instance=ExtResource("1_f3sb7")]
+position = Vector2(417, 231)
+
+[node name="enemy" parent="." instance=ExtResource("2_fj7yv")]
+position = Vector2(1120, 51)
+
+[node name="bullets" type="Node2D" parent="."]
+
+[node name="collectable" parent="." instance=ExtResource("4_aqk2v")]
+position = Vector2(539, 273)
+scale = Vector2(0.21, 0.21)
